@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>TikTok ulanish – Auto Video Studio</title><link rel="stylesheet" href="style.css"><link rel="icon" href="icon.png"></head>
+<body><main>
+<header><img src="icon.png" alt=""><h1>TikTok ulanish</h1></header>
+<p id="status"></p>
+<div class="card" id="box" hidden>
+<p>Quyidagi matnni nusxalang va <strong>TikTok auth</strong> workflow'iga qo'ying
+(yoki: <code>python run.py auth --code "..."</code>).</p>
+<textarea id="url" readonly></textarea>
+<button id="copy">Nusxalash</button>
+<p class="muted">Kod bir necha daqiqada eskiradi va faqat bir marta ishlaydi. Uni hech kimga yubormang.
+Bu sahifa kodni hech qayerga jo'natmaydi: u faqat sizning brauzeringizda ko'rinadi.</p>
+</div>
+<script>
+const p = new URLSearchParams(location.search);
+const status = document.getElementById("status");
+if (p.get("error")) {
+  status.className = "err";
+  status.textContent = "Ruxsat berilmadi: " + p.get("error") + " " + (p.get("error_description") || "");
+} else if (p.get("code")) {
+  status.className = "ok";
+  status.textContent = "TikTok ruxsat berdi ✓";
+  document.getElementById("box").hidden = false;
+  document.getElementById("url").value = location.href;
+  document.getElementById("copy").onclick = async () => {
+    const t = document.getElementById("url");
+    try { await navigator.clipboard.writeText(t.value); }
+    catch { t.select(); document.execCommand("copy"); }
+    document.getElementById("copy").textContent = "Nusxalandi ✓";
+  };
+} else {
+  status.textContent = "Bu sahifa TikTok'dan qaytgan ruxsat kodini ko'rsatadi. Hozir kod yo'q.";
+}
+</script>
+</main></body></html>
